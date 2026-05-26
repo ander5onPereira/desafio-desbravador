@@ -1,70 +1,83 @@
-<h1 align="center">
-  Desafio Front-End da Desbravador Software
-</h1>
-
-<br>
+# Desafio Front-End da Desbravador Software
 
 ## ✨ Tecnologias
 
-Esse projeto foi desenvolvido com as seguintes tecnologias:
+Este projeto foi desenvolvido com as seguintes tecnologias:
 
 - [React JS](https://pt-br.reactjs.org/)
 - [Typescript](https://www.typescriptlang.org/)
 - [ViteJS](https://vitejs.dev/)
-- [Tailwindcss](https://tailwindcss.com/)
-- [Shadcn](https://ui.shadcn.com/)
+- [Bootstrap 5](https://getbootstrap.com/)
+- [Axios](https://axios-http.com/)
+- [React Query](https://tanstack.com/query/latest)
+- [React Router](https://reactrouter.com/)
+- [Lucide React](https://lucide.dev/)
 
 ## 💻 Projeto
 
-Aplicação foi desenvolvida como teste prático para o cargo de Front-End da Desbravador Software | no mes de maio de 2026.
+Aplicação desenvolvida como teste prático para o cargo de Front-End da Desbravador Software em maio de 2026.
 
 ## 📚 Descrição
 
-Implementar uma aplicação client-side, que consulte a API do GitHub e mostre os repositórios mais populares de um determinado usuário. Esta aplicação deve funcionar nos navegadores mais recentes do mercado.
+Aplicação React que consome a API do GitHub para buscar um usuário e exibir seus repositórios mais populares. O design foi construído com Bootstrap 5, e a organização do código prioriza clareza, responsividade e separação de responsabilidades.
 
-## 📋 Requisitos
+## 🏗️ Arquitetura do app
 
-1. Preferencialmente não utilizar frameworks Vue, Angular, etc.
-   1.1. Utilizar React não será eliminatório
-2. É obrigatório o uso de rotas.
-3. Pode usar jquery ou Fetch API, porém axios é mais legal.
-4. O layout deve ser responsivo, seguindo os padrões Bootstrap.
+- `src/pages` — páginas de rota da aplicação (`home`, `user`, `details`).
+- `src/components` — componentes reutilizáveis de layout, cartões, cabeçalhos e paginação.
+- `src/contexts` — providers e contextos para estado compartilhado.
+- `src/hooks` — hooks personalizados para lógica de busca, usuários, repositórios e estado global.
+- `src/services` — cliente Axios e adaptadores de API para o GitHub.
+- `src/lib` — utilitários e helpers do aplicativo.
 
-## 📋 Requisitos de negócio
+## 🔄 Contextos e providers
 
-1. Eu, como usuário, desejo buscar por um usuário do GitHub;
-2. Eu, como usuário, desejo ver os detalhes do usuário buscado (número de seguidores, número de seguidos, imagem do avatar, e-mail e bio);
-3. Eu, como usuário, desejo ver a listagem dos repositórios desse usuário que foi buscado, ordenados pelo número decrescente de estrelas;
-4. Eu, como usuário, desejo poder alterar a ordem da listagem de repositórios;
-5. Eu, como usuário, desejo ver uma página com os detalhes de um repositório (nome, descrição, ,número de estrelas, linguagem e um link externo para a página do repositório no GitHub), que pode ser clicado na listagem dos repositórios;
+- `QueryProvider`: gerencia o cliente React Query, cache e configuração global de queries.
+- `GlobalProvider`: gerencia tema, estado mobile e configurações de interface.
+- `UsersProvider`: controla a busca e o armazenamento dos dados do usuário GitHub.
+- `SearchProvider`: mantém termo de busca, ordenação e paginação.
+- `ReposProvider`: busca e expõe repositórios listados e detalhes do repositório selecionado.
 
-## 📋 Critérios de Avaliação
+## 🎯 Objetivo do desafio
 
-1. Organização do projeto: Avalia a estrutura do projeto, documentação e uso de controle de versão;
-2. Inovação tecnológica: Avalia o uso de tecnologias mais recentes, como novas características ES6 da linguagem;
-3. Coerência: Avalia se os requisitos foram atendidos;
-4. Boas práticas: Avalia se o projeto segue boas práticas de desenvolvimento, incluindo segurança e otimização;
+- Buscar por um usuário do GitHub.
+- Exibir os detalhes do usuário (seguidores, seguindo, avatar, e-mail e bio).
+- Exibir os repositórios do usuário ordenados por estrelas.
+- Permitir alteração da ordem da listagem de repositórios.
+- Exibir detalhes de um repositório com link para o GitHub.
 
 ## 🚀 Como executar
 
-- Clone o repositório
-- Instale as dependências com `npm install`
-- Inclua o arquivo `.env` com as variáveis de ambiente necessárias seguindo o modelo `.env.exemple`
-- Inicie o projeto em modo desenvolvedor com `npm run dev`
-- Acesse a aplicação em `http://localhost:5173` porta default do ViteJS
+- Clone o repositório.
+- Instale as dependências com `npm install`.
+- Copie `.env.example` para `.env` e preencha `VITE_API_URL` (por exemplo, `https://api.github.com`).
+- Opcional: defina `VITE_GITHUB_TOKEN` para aumentar o limite de requisições.
+- Inicie em desenvolvimento com `npm run dev`.
+- Acesse em `http://localhost:5173`.
 
-## 🔧 Descição do projeto
+## 🔧 Detalhes técnicos
 
-- ViteJS: A escolha pelo vite vem pelos seguinte ponto por se tratar de um projeto pequendo com base de valiar as habilidade Front End ReactJs, o vite traz uma maior velocidade no starde do projeto, tendo configurações simplificadas, uma recaregamento rapido, tamanho do pacotes otimizados e suporte ao ES6.
+- Bootstrap 5: UI construída com classes Bootstrap e wrappers simples para componentes comuns.
+- Axios: cliente configurado em `src/services/axios.ts`, com `baseURL`, headers e interceptors de erro.
+- React Query: gerencia cache, estado de loading e erros de API.
+- React Router: navegação entre as páginas do app.
 
-- Tailwindcss: Outra ferramenta que traz maior agilidade no desenvolvimento, de facil configuração e totalmente compativel com o viteJs com React.Js, mesmo não solicitado nos requisitos o taiwindcss já traz com ele a facilidade de trabalhar com responsividade e tem facil personalização.
+## 🌐 Deploy
 
-- Shadcn: O Shadcn foi utilizado como biblioteca de componentes de facil utilização e com alta personalização e totalmente compativel com o react.
+- Deploy ativo e validado em:
 
-- Axios: escolhido por se tratar de uma biblioteca de integração com a API, ele traz varias funcionalidades que contribuem para uma aplicação tratamento de erros, configuração de cabeçalho, tratamento de erros e muito mais, com isso o axios traz facilidade ao desenvolvimento.
+👉 [https://desbravador.arpdev.com.br/](https://desbravador.arpdev.com.br/)
 
-## Ambiente de preview
+## ✅ Observações
 
-- A aplicação teve seu deploy em uma VPS configurada com portainer, utilizando de gerenciamento de rota via cloadflare, para visualizar a aplicação acesse:
+- O projeto usa apenas Bootstrap como biblioteca de estilo principal.
+- Dependências foram reduzidas ao essencial para React, Bootstrap, Axios e React Query.
+- O código foi estruturado para separar apresentação, lógica de dados e integração com API.
 
-👉 [Desafio Desbravador](https://desbravador.arpdev.com.br/) - https://desbravador.arpdev.com.br/
+## 📦 Comandos úteis
+
+```bash
+npm install
+npm run dev
+npm run build
+```

@@ -1,4 +1,3 @@
-'use client';
 
 import { GlobalContext } from '@/contexts/global/globalContext';
 import { useContext } from 'react';

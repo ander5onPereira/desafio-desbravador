@@ -1,6 +1,7 @@
 import { formatNumber } from "@/lib/utils"
 import type { GithubRepositoryModel } from "@/services/repos"
 import { Star } from "lucide-react"
+import { Link } from "react-router-dom"
 import {
   Card,
   CardContent,
@@ -13,22 +14,34 @@ interface Props {
 }
 export function CardGit({ repo }: Props) {
   return (
-    <div className="col-span-1" key={repo.id}>
-      <a href={`/${repo.full_name}`} rel="noopener noreferrer">
-        <Card className="w-full cursor-pointer border-2 shadow-lg transition-all hover:border-primary hover:shadow-2xl">
+    <article
+      className="col-md-6 col-lg-4 col-12 mb-3"
+      key={repo.id}
+      aria-labelledby={`repo-${repo.id}`}
+    >
+      <Link
+        to={`/${repo.full_name}`}
+        aria-label={`Abrir repositório ${repo.full_name}`}
+        title={`Abrir repositório ${repo.full_name}`}
+      >
+        <Card className="w-100 cursor-pointer shadow-sm" role="group">
           <CardHeader>
-            <CardTitle>{repo.name}</CardTitle>
+            <CardTitle id={`repo-${repo.id}`}>{repo.name}</CardTitle>
           </CardHeader>
-          <CardContent>{repo.description}</CardContent>
-          <CardFooter className="flex items-center justify-between">
-            <p className="flex items-center gap-1">
-              <Star className="size-4" />{" "}
+          <CardContent>
+            <p className="text-truncate mb-2">{repo.description}</p>
+          </CardContent>
+          <CardFooter className="d-flex align-items-center justify-content-between">
+            <p className="d-flex align-items-center mb-0 gap-2" aria-hidden>
+              <Star className="me-1" />{" "}
               {formatNumber(repo?.stargazers_count || 0)}
             </p>
-            {repo.language}
+            <span aria-label={`Linguagem: ${repo.language || "Desconhecida"}`}>
+              {repo.language || "—"}
+            </span>
           </CardFooter>
         </Card>
-      </a>
-    </div>
+      </Link>
+    </article>
   )
 }

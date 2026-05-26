@@ -9,7 +9,16 @@ export function QueryProvider({ children }: QueryProviderProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
-        defaultOptions: {},
+        defaultOptions: {
+          queries: {
+            staleTime: 120000,
+            retry: 1,
+            refetchOnWindowFocus: false,
+          },
+          mutations: {
+            retry: 0,
+          },
+        },
       })
   )
 

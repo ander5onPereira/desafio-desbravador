@@ -9,7 +9,7 @@ export function useRepos() {
   const { currentPage, order } = useSearchContext()
   const { data: userData } = useUsersContext()
 
-  const { data, isLoading } = useQuery({
+  const { data: reposResponse, isLoading, isError, error } = useQuery({
     queryKey: ["repositories", userData?.login, currentPage, order],
     queryFn: () =>
       reposApi.listReposByUser(userData?.login || "", {
@@ -32,8 +32,11 @@ export function useRepos() {
   }
 
   return {
-    data,
+    data: reposResponse?.items || [],
+    totalCount: reposResponse?.total_count || 0,
     isLoading,
+    isError,
+    error: error as Error | null,
     reposData,
     reposLoading,
     handleSetFullName,

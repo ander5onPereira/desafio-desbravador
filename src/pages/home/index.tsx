@@ -7,49 +7,68 @@ import { Separator } from "@/components/ui/separator"
 import { useReposContext } from "@/hooks/repos/useReposContext"
 import { useUsersContext } from "@/hooks/users/useUsersContext"
 import type { GithubRepositoryModel } from "@/services/repos"
-import { Loader2 } from "lucide-react"
-
 export default function HomePage() {
   const { data, isSearchingUser, isSearching } = useUsersContext()
 
-  const { isLoading, data: reposData } = useReposContext()
+  const {
+    isLoading,
+    data: reposData,
+    isError: reposError,
+    error: reposErrorObj,
+  } = useReposContext()
 
   if (isSearchingUser || isLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Loader2 className="h-5 w-5 animate-spin" />
+      <div className="d-flex vh-100 align-items-center justify-content-center w-100">
+        <span className="spinner-border" role="status" aria-hidden="true" />
       </div>
     )
   }
   if (!data && !!isSearching) {
     return (
-      <div className="flex w-full flex-col items-center justify-center gap-2 py-4 md:px-0">
+      <div className="container py-4 text-center">
         <HeaderHome />
-        <p className="text-center">Usuário não encontrado.</p>
+        <p className="mt-3">Usuário não encontrado.</p>
+      </div>
+    )
+  }
+  if (reposError) {
+    return (
+      <div className="container py-4 text-center">
+        <HeaderHome />
+        <p className="mt-3">
+          Erro ao buscar repositórios: {reposErrorObj?.message}
+        </p>
       </div>
     )
   }
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-2 px-4 md:px-0">
+    <div className="container py-3">
       <HeaderHome />
-      <div className="flex flex-col gap-4 px-2 pb-4 md:px-10">
+      <div className="py-3">
         {data && (
           <>
             <CardUser />
-            <SelectOrder />
-            <Separator className="container mb-4" />
+            <div className="d-flex justify-content-end mb-3">
+              <SelectOrder />
+            </div>
+            <Separator />
           </>
         )}
+
         {reposData && reposData.length === 0 ? (
           <p className="text-center">Nenhum repositório encontrado.</p>
         ) : (
-          <div className="container grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="row">
             {reposData?.map((repo: GithubRepositoryModel) => (
               <CardGit key={repo.id} repo={repo} />
             ))}
           </div>
         )}
-        <PaginationRepositories />
+
+        <div className="mt-3">
+          <PaginationRepositories />
+        </div>
       </div>
     </div>
   )

@@ -3,37 +3,58 @@ import { useUsersContext } from "@/hooks/users/useUsersContext"
 import { Search } from "lucide-react"
 import { Input } from "../ui/input"
 import { Button } from "../ui/button"
-import { ThemeToggle } from "../themeToggle"
 
 export function HeaderHome() {
   const { handleSetUserName, userName } = useGlobalContext()
-  const { handleSearchUser } = useUsersContext()
+  const { handleSearchUser, isSearchingUser } = useUsersContext()
+
+  function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter") {
+      handleSearchUser(userName)
+    }
+  }
 
   return (
-    <div className="mb-2 flex h-14 w-full items-center justify-between gap-4 border-b border-border px-8">
-      <h1 className="text-center text-sm font-medium md:text-2xl">
-        Desafio Desbravador
-      </h1>
-      <div className="w-8xs flex flex-row gap-2">
-        <Input
-          placeholder="Digite o seu username"
-          className="mt-2 w-full"
-          value={userName}
-          onChange={(e) => handleSetUserName(e.target.value)}
-        />
+    <header className="container-fluid border-bottom py-2">
+      <div className="row align-items-center">
+        <div className="col-md-4 d-flex align-items-center col-12">
+          <h1 className="h5 m-0">Desafio Desbravador</h1>
+        </div>
 
-        <Button
-          className="mt-2 md:max-w-xs"
-          onClick={() => {
-            handleSearchUser(userName)
-          }}
-        >
-          <Search /> Buscar
-        </Button>
+        <div className="col-md-6 mt-md-0 col-12 mt-2">
+          <form
+            className="d-flex"
+            onSubmit={(e) => {
+              e.preventDefault()
+              handleSearchUser(userName)
+            }}
+            role="search"
+            aria-label="Buscar usuário"
+          >
+            <Input
+              placeholder="Digite o seu username"
+              className="me-2"
+              value={userName}
+              onChange={(e) => handleSetUserName(e.target.value)}
+              onKeyDown={onKeyDown}
+            />
+
+            <Button
+              type="submit"
+              onClick={() => handleSearchUser(userName)}
+              disabled={
+                isSearchingUser || !userName || userName.trim().length === 0
+              }
+              className="d-flex align-items-center"
+            >
+              <Search className="me-1" />{" "}
+              {isSearchingUser ? "Buscando..." : "Buscar"}
+            </Button>
+          </form>
+        </div>
+
+        <div className="col-md-2 d-flex justify-content-end mt-md-0 col-12 mt-2"></div>
       </div>
-      <div>
-        <ThemeToggle disableLable={true} />
-      </div>
-    </div>
+    </header>
   )
 }

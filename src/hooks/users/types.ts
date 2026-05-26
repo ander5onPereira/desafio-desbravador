@@ -5,4 +5,6 @@ export interface CrudContextTypes {
   handleSearchUser: (userName: string) => void
   isSearchingUser: boolean
   isSearching: boolean
+  isError: boolean
+  error: Error | null
 }

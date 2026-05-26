@@ -6,4 +6,7 @@ export interface CrudContextTypes {
   reposData: GithubRepositoryModel | undefined
   reposLoading: boolean
   handleSetFullName: (name: string) => void
+  isError: boolean
+  error: Error | null
+  totalCount: number
 }
