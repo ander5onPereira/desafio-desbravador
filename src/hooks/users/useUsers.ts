@@ -6,9 +6,12 @@ export function useUsers() {
   const [data, setData] = useState<GithubUserModel | undefined>(undefined)
   const [isSearching, setIsSearching] = useState(false)
 
-  const { mutate: handleSearchUser, isPending: isSearchingUser } = useMutation({
+  const mutation = useMutation({
     mutationFn: async (userName: string): Promise<GithubUserModel> => {
       return await usersApi.getUser(userName)
+    },
+    onMutate: () => {
+      setIsSearching(true)
     },
     onSuccess: async (response: GithubUserModel | undefined) => {
       setData(response)
@@ -16,14 +19,21 @@ export function useUsers() {
     },
     onError: () => {
       setData(undefined)
-      setIsSearching(true)
+      setIsSearching(false)
     },
   })
 
+  function handleSearchUser(userName: string) {
+    if (!userName || userName.trim().length === 0) return
+    mutation.mutate(userName.trim())
+  }
+
   return {
     data,
-    isSearchingUser,
+    isSearchingUser: mutation.isPending,
     handleSearchUser,
-    isSearching
+    isSearching,
+    isError: mutation.isError,
+    error: mutation.error as Error | null,
   }
 }

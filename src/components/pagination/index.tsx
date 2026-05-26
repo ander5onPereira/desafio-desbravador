@@ -1,5 +1,6 @@
 import { useReposContext } from "@/hooks/repos/useReposContext"
 import { useSearchContext } from "@/hooks/search/useSearchContext"
+import { useUsersContext } from "@/hooks/users/useUsersContext"
 import {
   Pagination,
   PaginationContent,
@@ -11,25 +12,48 @@ import {
 } from "../ui/pagination"
 
 export function PaginationRepositories() {
-  const { data: reposData } = useReposContext()
-  const { currentPage, setCurrentPage, paginationItems, totalPages } =
-    useSearchContext()
+  const { data: reposData, totalCount } = useReposContext()
+  const { currentPage, setCurrentPage } = useSearchContext()
+  const { data: userData } = useUsersContext()
+
+  const itemsPerPage = 12
+  const maxVisiblePages = 10
+  const computedTotalPages = Math.max(
+    1,
+    Math.ceil((totalCount || userData?.public_repos || 0) / itemsPerPage)
+  )
+
+  const paginationItems: (number | "ellipsis")[] = []
+
+  if (computedTotalPages <= maxVisiblePages) {
+    for (let i = 1; i <= computedTotalPages; i++) paginationItems.push(i)
+  } else {
+    const leftLimit = Math.max(1, currentPage - 4)
+    const rightLimit = Math.min(computedTotalPages, currentPage + 4)
+
+    paginationItems.push(1)
+
+    if (leftLimit > 2) paginationItems.push("ellipsis")
+
+    for (let i = leftLimit; i <= rightLimit; i++) {
+      if (i !== 1 && i !== computedTotalPages) paginationItems.push(i)
+    }
+
+    if (rightLimit < computedTotalPages - 1) paginationItems.push("ellipsis")
+
+    if (computedTotalPages > 1) paginationItems.push(computedTotalPages)
+  }
 
   return (
     <>
-      {reposData && reposData.length > 0 && (
+      {reposData && reposData.length > 0 && computedTotalPages > 1 && (
         <div>
           <Pagination>
             <PaginationContent>
-              <PaginationItem>
+              <PaginationItem className={currentPage === 1 ? "disabled" : ""}>
                 <PaginationPrevious
                   onClick={() =>
-                    currentPage > 1 && setCurrentPage((prev) => prev - 1)
-                  }
-                  className={
-                    currentPage === 1
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                    currentPage > 1 && setCurrentPage((p) => p - 1)
                   }
                 />
               </PaginationItem>
@@ -44,11 +68,13 @@ export function PaginationRepositories() {
                 }
 
                 return (
-                  <PaginationItem key={item}>
+                  <PaginationItem
+                    key={item}
+                    className={currentPage === item ? "active" : ""}
+                  >
                     <PaginationLink
-                      onClick={() => setCurrentPage(item)}
+                      onClick={() => setCurrentPage(item as number)}
                       isActive={currentPage === item}
-                      className="cursor-pointer"
                     >
                       {item}
                     </PaginationLink>
@@ -56,16 +82,13 @@ export function PaginationRepositories() {
                 )
               })}
 
-              <PaginationItem>
+              <PaginationItem
+                className={currentPage === computedTotalPages ? "disabled" : ""}
+              >
                 <PaginationNext
                   onClick={() =>
-                    currentPage < totalPages &&
-                    setCurrentPage((prev) => prev + 1)
-                  }
-                  className={
-                    currentPage === totalPages
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
+                    currentPage < computedTotalPages &&
+                    setCurrentPage((p) => p + 1)
                   }
                 />
               </PaginationItem>

@@ -1,37 +1,19 @@
 import { useSearchContext } from "@/hooks/search/useSearchContext"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select"
 
 export function SelectOrder() {
   const { order, setOrder } = useSearchContext()
 
   return (
-    <div className="container flex w-full items-center justify-end gap-4">
-      <Select
-        value={order === "asc" ? "Crescente" : "Decrescente"}
-        onValueChange={(value) => {
-          if (value) {
-            setOrder(value as "asc" | "desc")
-          }
-        }}
+    <div className="d-flex justify-content-end w-100">
+      <select
+        className="form-select w-auto"
+        value={order}
+        onChange={(e) => setOrder(e.target.value as "asc" | "desc")}
+        aria-label="Ordenação"
       >
-        <SelectTrigger className="w-full max-w-48">
-          <SelectValue placeholder="Ordenação" />
-        </SelectTrigger>
-
-        <SelectContent>
-          <SelectGroup>
-            <SelectItem value="asc">Crescente</SelectItem>
-            <SelectItem value="desc">Decrescente</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+        <option value="asc">Crescente</option>
+        <option value="desc">Decrescente</option>
+      </select>
     </div>
   )
 }

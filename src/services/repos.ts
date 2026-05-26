@@ -148,15 +148,19 @@ async function getRepos(fullName: string): Promise<GithubRepositoryModel> {
   }
 }
 async function listReposByUser(
-  username: string,params?: { page?: number; per_page?: number,order?:'asc' | 'desc',sort?: keyof GithubRepositoryModel }
-): Promise<Array<GithubRepositoryModel>> {
+  username: string,
+  params?: { page?: number; per_page?: number; order?: "asc" | "desc"; sort?: string }
+): Promise<{ items: Array<GithubRepositoryModel>; total_count: number }> {
   try {
     const url = urls.searchRepos.replace("{{username}}", String(username))
     const response = await api.get(url, {
-      params
+      params,
     })
-    return response.data.items
-  } catch {
+    return {
+      items: response.data.items,
+      total_count: response.data.total_count || 0,
+    }
+  } catch (err) {
     throw new Error("Error ao buscar repositórios do usuário")
   }
 }
