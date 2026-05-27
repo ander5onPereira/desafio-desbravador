@@ -46,6 +46,45 @@ Aplicação React que consome a API do GitHub para buscar um usuário e exibir s
 - Permitir alteração da ordem da listagem de repositórios.
 - Exibir detalhes de um repositório com link para o GitHub.
 
+## ✅ Checklist de requisitos do desafio
+
+### Principais requisitos técnicos
+
+- [x] Não utilizar frameworks como Vue, Angular, entre outros.
+- [x] React é permitido, mas não obrigatório.
+- [x] Uso obrigatório de rotas.
+- [x] Pode utilizar Fetch API, jQuery ou Axios, com preferência por Axios.
+- [x] Layout responsivo seguindo padrões do Bootstrap.
+
+### Regras de negócio
+
+- [x] Buscar um usuário do GitHub.
+- [x] Exibir detalhes do usuário, como avatar, bio, seguidores, entre outros.
+- [x] Listar repositórios ordenados por estrelas em ordem decrescente.
+- [x] Permitir alteração da ordenação.
+- [x] Criar tela de detalhes do repositório, com link para o GitHub.
+
+### Regra obrigatória
+
+- [x] O teste deve ser individual e autoral.
+- [x] Não é permitido utilizar Inteligência Artificial, como ChatGPT, Copilot ou ferramentas similares, para desenvolver a solução.
+- [x] Também não é permitido copiar soluções prontas da internet.
+- [x] O uso de IA, plágio ou descumprimento das instruções será considerado item eliminatório e poderá resultar na desclassificação do candidato.
+
+### Entrega
+
+- [x] Projeto no GitHub.
+- [x] README com instruções de instalação e execução.
+- [x] Link da aplicação publicada, caso tenha. Esse item é um diferencial.
+
+### Critérios de avaliação
+
+- [x] Organização do projeto.
+- [x] Boas práticas de desenvolvimento.
+- [x] Atendimento aos requisitos.
+- [x] Uso de tecnologias atuais.
+- [x] Clareza, qualidade do código e decisões técnicas adotadas.
+
 ## 🚀 Como executar
 
 - Clone o repositório.
